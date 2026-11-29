@@ -1,6 +1,6 @@
 import { disciplinaPorNome, iniciais } from '../lib/dados';
 import { link } from '../lib/rota';
-import { Icone } from './Interface';
+import { Icone, caminhoOrelhaContorno } from './Interface';
 
 const colunaDe = autor => `col-${disciplinaPorNome[autor.disciplinas[0]].coluna}`;
 
@@ -27,17 +27,41 @@ export function Retrato({ autor, mini = false, className = '' }) {
   );
 }
 
+const ABA_CARD_W = 72, ABA_CARD_H = 24, ABA_CARD_R = 6, ABA_CARD_PAD = ABA_CARD_R + 2;
+const ABA_CARD_CAMINHO = caminhoOrelhaContorno(ABA_CARD_W, ABA_CARD_H, ABA_CARD_R, true);
+const ABA_CARD_SVG_W = ABA_CARD_W + ABA_CARD_PAD * 2, ABA_CARD_SVG_H = ABA_CARD_H + ABA_CARD_R + 2;
+
 /** Prancha com legenda, usada nas grades de autores. */
-export function FiguraAutor({ autor }) {
+export function FiguraAutor({ autor, empilhada = false }) {
   const d = disciplinaPorNome[autor.disciplinas[0]];
   return (
-    <a className={`figura-autor col-${d.coluna}`} href={link('autor', autor.id)}>
-      <span className="fa-aba"><b>{d.endereco}</b><Icone /></span>
-      <Retrato autor={autor} />
-      <span className="fa-legenda">
-        <span className="fa-nome">{autor.nome}</span>
-        <span className="fa-periodo">{autor.periodo}</span>
+    <a className={`figura-autor col-${d.coluna}${empilhada ? ' empilhada' : ''}`} href={link('autor', autor.id)}>
+      <span className="fa-aba">
+        <span className="fa-orelha">
+          <svg className="fa-orelha-svg" width={ABA_CARD_SVG_W} height={ABA_CARD_SVG_H}
+            viewBox={`0 0 ${ABA_CARD_SVG_W} ${ABA_CARD_SVG_H}`} style={{ left: -ABA_CARD_PAD, top: 0 }} aria-hidden="true">
+            <path className="aba-fundo" d={ABA_CARD_CAMINHO.fundo} />
+            <path className="aba-contorno" d={ABA_CARD_CAMINHO.contorno} />
+          </svg>
+          <b>{d.endereco}</b>
+        </span>
+        <Icone />
       </span>
+      <span className="fa-pasta">
+        {empilhada && (
+          <span className="fa-cabeca">
+            <span className="fa-nome">{autor.nome}</span>
+            <span className="fa-periodo">{autor.periodo}</span>
+          </span>
+        )}
+        <Retrato autor={autor} />
+      </span>
+      {!empilhada && (
+        <span className="fa-legenda">
+          <span className="fa-nome">{autor.nome}</span>
+          <span className="fa-periodo">{autor.periodo}</span>
+        </span>
+      )}
     </a>
   );
 }

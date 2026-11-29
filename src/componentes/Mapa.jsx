@@ -27,12 +27,6 @@ export function Mapa({ colunaInicial }) {
   const coluna = colunas.some(c => c.letra === colunaInicial) ? colunaInicial : '';
   const visiveis = disciplinas.filter(d => !coluna || colunas[d.coluna].letra === coluna);
 
-  const mover = e => {
-    if (e.pointerType !== 'mouse') return;
-    const r = plano.current.getBoundingClientRect();
-    plano.current.style.setProperty('--mira-x', `${e.clientX - r.left}px`);
-    plano.current.style.setProperty('--mira-y', `${e.clientY - r.top}px`);
-  };
   const teclas = e => {
     const atual = disciplinaPorId[e.target.dataset?.id];
     if (!atual || !['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
@@ -56,11 +50,10 @@ export function Mapa({ colunaInicial }) {
         </div>
         <div className="area-plano">
           <div className="titulos-colunas">{colunas.map((c, i) => <div key={c.letra} className={`titulo-coluna col-${i}` + (coluna && coluna !== c.letra ? ' atenuada' : '')}><b>{c.letra.toLowerCase()}.</b><span>{c.nome.toLowerCase().replace(' / ', '/\u200b')}</span></div>)}</div>
-          <div ref={plano} className={'plano' + (foco ? ' com-foco' : '')} onPointerMove={mover} onKeyDown={teclas}>
+          <div ref={plano} className={'plano' + (foco ? ' com-foco' : '')} onKeyDown={teclas}>
             {colunas.map((c, i) => <span key={c.letra} className={`campo-coluna col-${i}` + (coluna && coluna !== c.letra ? ' atenuada' : '')} style={{ left: `${i * 25}%` }} />)}
             {foco && <span className="campo-linha" style={{ top: `${foco.linha * 25}%` }} />}
             {[0, 1, 2, 3, 4].map(i => <span key={i} className="grade-h" style={{ top: `${i * 25}%` }} />)}
-            <span className="mira-v" /><span className="mira-h" />
             {visiveis.map(d => <a key={d.id} data-id={d.id} href={link('disciplina', d.id)} aria-label={`${d.nome}, ${d.endereco}`}
               className={`ponto col-${d.coluna}` + (foco === d ? ' ativo' : '') + (d.x > 72 ? ' rotulo-esquerda' : '')}
               style={{ left: `${d.x}%`, top: `${d.y}%`, '--d': `${raio(d) * 2}px` }}

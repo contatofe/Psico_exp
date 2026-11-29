@@ -59,7 +59,7 @@ export default function Autor({ autor }) {
               <dt>Teorias</dt>
               <dd>
                 <ul className="lista-links">
-                  {suasTeorias.map(t => <li key={t.id}><a href={link('teoria', t.id)}>{t.nome}</a></li>)}
+                  {suasTeorias.map(t => <li key={t.id}><a href={link('teorias')}>{t.nome}</a></li>)}
                 </ul>
               </dd>
             </div>
