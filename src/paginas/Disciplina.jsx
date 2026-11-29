@@ -40,7 +40,7 @@ export function ListaTeorias({ teorias, comDisciplina = false }) {
     <ul className="lista-teorias">
       {teorias.map((t, i) => (
         <li key={t.id} className={`col-${disciplinaPorNome[t.disciplina].coluna}`} style={{ '--recuo': `${(i % 4) * 14}%` }}>
-          <a href={link('teoria', t.id)}>
+          <a href={link('teorias')}>
             <span className="lt-ano aba">{t.ano}</span>
             <span className="lt-endereco">{disciplinaPorNome[t.disciplina].endereco}</span>
             <span className="lt-nome">{t.nome}<small>{t.autor}{comDisciplina && ` · ${t.disciplina}`}</small></span>

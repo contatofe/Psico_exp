@@ -7,7 +7,7 @@ import { Icone } from './Interface';
 export const normalizar = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const INDICE = [
   ...autores.map(a => ({ tipo: 'Autor', titulo: a.nome, sub: a.disciplinas.join(' · '), href: link('autor', a.id), autor: a, texto: normalizar([a.nome, ...a.disciplinas, ...a.tags].join(' ')) })),
-  ...teorias.map(t => ({ tipo: 'Teoria', titulo: t.nome, sub: `${t.autor} · ${t.ano}`, href: link('teoria', t.id), marca: disciplinaPorNome[t.disciplina].endereco, texto: normalizar([t.nome, t.autor, t.disciplina].join(' ')) })),
+  ...teorias.map(t => ({ tipo: 'Teoria', titulo: t.nome, sub: `${t.autor} · ${t.ano}`, href: link('teorias'), marca: disciplinaPorNome[t.disciplina].endereco, texto: normalizar([t.nome, t.autor, t.disciplina].join(' ')) })),
   ...disciplinas.map(d => ({ tipo: 'Disciplina', titulo: d.nome, sub: `${d.autores.length} autores`, href: link('disciplina', d.id), marca: d.endereco, texto: normalizar(d.nome) })),
 ];
 const ATALHOS = [['mapa', 'Explorar o mapa', 'mapa'], ['autores', 'Consultar autores', 'grade'], ['teorias', 'Consultar teorias', 'lista']];
